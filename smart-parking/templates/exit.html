@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Exit Gate - Smart Parking{% endblock %}
+{% block content %}
+
+<div class="card">
+    <h2>Vehicle Exit Gate</h2>
+    <p style="color: var(--text-light); margin-bottom: 1.5rem;">
+        Enter your vehicle number to view your parking bill and exit.
+    </p>
+
+    <form id="lookup-form">
+        <div class="form-group">
+            <label for="exit-vehicle-no">Vehicle Number</label>
+            <input type="text" id="exit-vehicle-no" placeholder="e.g. MH12AB1234" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="lookup-btn" style="width: 100%;">
+            Look Up Vehicle
+        </button>
+    </form>
+</div>
+
+<!-- Bill Section -->
+<div id="bill-section" class="hidden">
+    <div class="card">
+        <h2>Parking Bill</h2>
+
+        <div class="bill">
+            <div class="bill-row">
+                <span>Vehicle</span>
+                <span id="bill-vehicle"></span>
+            </div>
+            <div class="bill-row">
+                <span>Slot</span>
+                <span id="bill-slot"></span>
+            </div>
+            <div class="bill-row">
+                <span>Vehicle Type</span>
+                <span id="bill-type"></span>
+            </div>
+            <div class="bill-row">
+                <span>Entry Time</span>
+                <span id="bill-entry"></span>
+            </div>
+            <div class="bill-row">
+                <span>Duration</span>
+                <span id="bill-duration"></span>
+            </div>
+            <div class="bill-row">
+                <span>Rate</span>
+                <span id="bill-rate"></span>
+            </div>
+            <div class="bill-row">
+                <span>Parking Fee</span>
+                <span id="bill-parking-fee"></span>
+            </div>
+            <div class="bill-row">
+                <span>Fines</span>
+                <span id="bill-fine"></span>
+            </div>
+            <div class="bill-row total">
+                <span>TOTAL</span>
+                <span id="bill-total"></span>
+            </div>
+        </div>
+
+        <div id="fine-details" class="hidden"></div>
+
+        <button class="btn btn-success" id="pay-btn" style="width: 100%; margin-top: 1rem; font-size: 1.1rem;">
+            Pay &amp; Exit
+        </button>
+    </div>
+</div>
+
+<!-- Barrier Animation -->
+<div class="barrier-container" id="barrier-container">
+    <div class="card" style="text-align: center; max-width: 500px; margin: 0 auto;">
+        <h2 style="color: var(--success);">Payment Successful!</h2>
+        <p style="margin: 0.75rem 0;">Amount Paid: <strong id="paid-amount"></strong></p>
+
+        <div style="margin: 2rem 0;">
+            <div style="font-size: 1rem; color: var(--text-light); margin-bottom: 0.5rem;">Exit Barrier</div>
+            <div class="barrier" id="barrier"></div>
+        </div>
+
+        <div class="barrier-status" id="barrier-status" style="color: #dc2626;">
+            Opening Barrier...
+        </div>
+
+        <p style="color: var(--text-light); margin-top: 1.5rem;">Thank you for using Smart Parking!</p>
+    </div>
+</div>
+
+{% endblock %}

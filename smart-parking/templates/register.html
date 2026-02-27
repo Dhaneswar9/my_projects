@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Entry Gate - Smart Parking{% endblock %}
+{% block content %}
+
+<div class="card" id="register-form-card">
+    <h2>Vehicle Registration - Entry Gate</h2>
+    <p style="color: var(--text-light); margin-bottom: 1.5rem;">
+        Welcome! Please register your vehicle to enter the parking lot.
+    </p>
+
+    <form id="register-form">
+        <div class="form-group">
+            <label for="vehicle-no">Vehicle Number</label>
+            <input type="text" id="vehicle-no" placeholder="e.g. MH12AB1234" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone-no">Phone Number</label>
+            <input type="tel" id="phone-no" placeholder="e.g. 9876543210" required>
+        </div>
+
+        <div class="form-group">
+            <label>Select Vehicle Type</label>
+            <input type="hidden" id="vehicle-type">
+            <div class="type-selector">
+                <div class="type-option" data-type="2-wheeler">
+                    <div class="type-icon">&#x1f3cd;&#xfe0f;</div>
+                    <div class="type-name">2-Wheeler</div>
+                    <div class="type-price">Rs.20/hr</div>
+                </div>
+                <div class="type-option" data-type="4-wheeler">
+                    <div class="type-icon">&#x1f697;</div>
+                    <div class="type-name">4-Wheeler</div>
+                    <div class="type-price">Rs.40/hr</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="slots-section" class="hidden">
+            <div class="form-group">
+                <label>Choose a Parking Slot <span style="color: var(--text-light); font-weight: normal;">(green = available)</span></label>
+                <input type="hidden" id="selected-slot">
+                <div class="slots-grid" id="slots-grid"></div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn" disabled style="width: 100%; margin-top: 0.5rem;">
+            Register &amp; Enter
+        </button>
+    </form>
+</div>
+
+<!-- Barrier Animation -->
+<div class="barrier-container" id="barrier-container">
+    <div class="card" style="text-align: center; max-width: 500px; margin: 0 auto;">
+        <h2 style="color: var(--success);">Registration Successful!</h2>
+        <p style="margin: 0.5rem 0;">Vehicle: <strong id="success-vehicle"></strong></p>
+        <p style="margin: 0.5rem 0;">Slot: <strong id="success-slot"></strong></p>
+        <p style="margin: 0.5rem 0;">Rate: <strong id="success-price"></strong></p>
+
+        <div style="margin: 2rem 0;">
+            <div style="font-size: 1rem; color: var(--text-light); margin-bottom: 0.5rem;">Entrance Barrier</div>
+            <div class="barrier" id="barrier"></div>
+        </div>
+
+        <div class="barrier-status" id="barrier-status" style="color: #dc2626;">
+            Opening Barrier...
+        </div>
+
+        <a href="/entry" class="btn btn-primary" style="margin-top: 1.5rem;">New Registration</a>
+    </div>
+</div>
+
+{% endblock %}

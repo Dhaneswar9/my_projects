@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Smart Parking{% endblock %}
+{% block content %}
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value" id="stat-total">-</div>
+        <div class="stat-label">Total Slots</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="stat-available" style="color: #16a34a;">-</div>
+        <div class="stat-label">Available</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="stat-occupied" style="color: #dc2626;">-</div>
+        <div class="stat-label">Occupied</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value" id="stat-revenue" style="color: #f59e0b;">-</div>
+        <div class="stat-label">Total Revenue</div>
+    </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+    <div class="tab active" data-tab="tab-overview">Parking Slots</div>
+    <div class="tab" data-tab="tab-registrations">Registrations</div>
+    <div class="tab" data-tab="tab-detection">Detection &amp; Simulation</div>
+    <div class="tab" data-tab="tab-fines">Fines</div>
+    <div class="tab" data-tab="tab-payments">Payments</div>
+</div>
+
+<!-- Tab: Parking Slots Overview -->
+<div class="tab-content active" id="tab-overview">
+    <div class="card">
+        <h2>Parking Slots Overview</h2>
+        <div class="slots-grid" id="admin-slots-grid"></div>
+        <div style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-light);">
+            <span class="badge badge-success">Green = Available</span>
+            <span class="badge badge-danger" style="margin-left: 0.5rem;">Red = Occupied</span>
+        </div>
+    </div>
+</div>
+
+<!-- Tab: Registrations -->
+<div class="tab-content" id="tab-registrations">
+    <div class="card">
+        <h2>Vehicle Registrations</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vehicle No</th>
+                        <th>Phone</th>
+                        <th>Slot</th>
+                        <th>Type</th>
+                        <th>Entry Time</th>
+                        <th>Exit Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="registrations-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Tab: Detection & Simulation -->
+<div class="tab-content" id="tab-detection">
+    <!-- Simulation Panel -->
+    <div class="sim-panel">
+        <h3>Prototype Simulation Controls</h3>
+        <p style="font-size: 0.875rem; margin-bottom: 1rem; color: #92400e;">
+            Use these controls to simulate camera detection events for demo purposes.
+        </p>
+
+        <div style="margin-bottom: 1.25rem;">
+            <h4 style="margin-bottom: 0.5rem;">Simulate: Wrong Slot Detection</h4>
+            <p style="font-size: 0.8rem; color: #92400e; margin-bottom: 0.5rem;">
+                Camera detects a vehicle parked in a different slot than reserved.
+            </p>
+            <div class="sim-controls">
+                <div class="form-group">
+                    <label>Vehicle</label>
+                    <select id="sim-ws-vehicle" class="sim-vehicle-select">
+                        <option value="">Select Vehicle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Actual Slot Found In</label>
+                    <input type="text" id="sim-ws-slot" placeholder="e.g. B3">
+                </div>
+                <button class="btn btn-warning" id="sim-wrong-slot-btn">Simulate Wrong Slot</button>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 0.5rem;">
+            <h4 style="margin-bottom: 0.5rem;">Simulate: Wrong Parking Detection</h4>
+            <p style="font-size: 0.8rem; color: #92400e; margin-bottom: 0.5rem;">
+                Camera detects a vehicle parked at an incorrect angle or position.
+            </p>
+            <div class="sim-controls">
+                <div class="form-group">
+                    <label>Vehicle</label>
+                    <select id="sim-wp-vehicle" class="sim-vehicle-select">
+                        <option value="">Select Vehicle</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fine Amount (Rs.)</label>
+                    <input type="number" id="sim-wp-fine" value="100" min="0">
+                </div>
+                <button class="btn btn-danger" id="sim-wrong-parking-btn">Simulate Wrong Parking</button>
+            </div>
+        </div>
+
+        <div id="simulation-results" style="margin-top: 1rem;"></div>
+    </div>
+
+    <!-- YOLO Detection Upload -->
+    <div class="card">
+        <h2>YOLO Vehicle Detection</h2>
+        <p style="color: var(--text-light); margin-bottom: 1rem;">
+            Upload a parking lot image to run YOLOv8 vehicle detection and EasyOCR plate reading.
+        </p>
+
+        <div class="upload-zone" id="upload-zone">
+            <input type="file" id="detection-file" accept="image/*">
+            <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">Click to upload a parking image</p>
+            <p style="font-size: 0.875rem; color: var(--text-light);">Supports JPG, PNG images</p>
+        </div>
+
+        <div id="detection-results" class="detection-results" style="margin-top: 1rem;"></div>
+    </div>
+</div>
+
+<!-- Tab: Fines -->
+<div class="tab-content" id="tab-fines">
+    <div class="card">
+        <h2>Fine Records</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Reason</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="fines-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Tab: Payments -->
+<div class="tab-content" id="tab-payments">
+    <div class="card">
+        <h2>Payment History</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Parking Fee</th>
+                        <th>Fines</th>
+                        <th>Total Paid</th>
+                        <th>Paid At</th>
+                    </tr>
+                </thead>
+                <tbody id="payments-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
